@@ -1,0 +1,9 @@
+{
+  "name": "forno-di-brasa",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": { "dev": "node build.mjs --dev", "build": "node build.mjs", "test": "node scripts/preco.test.mjs" },
+  "dependencies": { "gsap": "3.15.1", "react": "19.2.8", "react-dom": "19.2.8", "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

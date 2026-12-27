@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { precoUnitario, totais, mensagem, precoPizza } from '../src/preco.js';
+import { PRODUTOS } from '../src/data.js';
+import { existsSync } from 'node:fs';
+const pz = (id, x) => ({ id, meia: null, tam: 'G', borda: 'fina', adic: [], obs: '', qtd: 1, ...x });
+assert.equal(precoUnitario(pz('bufalina')), 79);
+assert.equal(precoPizza('margherita', 'P'), 34); assert.equal(precoPizza('margherita', 'M'), 50);
+assert.equal(precoUnitario(pz('bufalina', { meia: 'portuguesa' })), 75.5);
+assert.equal(precoUnitario(pz('bufalina', { meia: 'portuguesa', borda: 'requeijao', adic: ['alho', 'cru'] })), 111.5);
+const itens = [pz('bufalina', { meia: 'portuguesa', qtd: 1 }), { id: 'cola', qtd: 2 }];
+assert.deepEqual(totais(itens, 'delivery'), { subtotal: 93.5, frete: 9.9, gratis: false, total: 103.4, qtd: 3 });
+assert.equal(totais(itens, 'retirada').total, 93.5);
+assert.equal(totais([pz('crudo', { qtd: 2 })], 'delivery').frete, 0);
+assert.equal(totais([], 'delivery').total, 0);
+assert.match(mensagem(itens, { modo: 'delivery', nome: 'Ana', endereco: 'Rua A, 10', pag: 'Pix' }), /Total: R\$\s103,40/);
+for (const p of PRODUTOS) for (const i of [p.img, p.img2]) if (i) assert.ok(existsSync(new URL(`../public/img/${i}.webp`, import.meta.url)), `falta a imagem ${i}`);
+console.log('Preços e imagens conferidos.');
