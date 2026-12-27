@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Verniz | Estética automotiva</title>
+<meta name="description" content="Lavagem técnica, polimento, vitrificação e higienização interna com hora marcada. Site demonstrativo da Duovance Digital.">
+<meta name="theme-color" content="#06120e">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Verniz, estética automotiva">
+<meta property="og:description" content="Veja o carro antes e depois e peça sua avaliação. Site demonstrativo da Duovance Digital.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://verniz-duovance.onrender.com/">
+<meta property="og:image" content="https://verniz-duovance.onrender.com/img/compartilhar.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className="js"</script>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio">Verniz</a>
+  <nav id="menu" aria-label="Principal">
+    <a href="#servicos">Serviços</a><a href="#vistoria">Vistoria</a><a href="#prazo">Prazo</a><a href="#duvidas">Dúvidas</a>
+  </nav>
+  <a class="bt bt-p" href="#agendar">Agendar avaliação</a>
+  <button class="abre" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main id="conteudo">
+<section class="palco" id="inicio" aria-labelledby="h1">
+  <div class="tela">
+    <picture><source media="(max-aspect-ratio:1/1)" srcset="abre/m00.webp"><img src="abre/d00.webp" width="1600" height="900" alt="Carro esportivo verde de frente, em um estúdio escuro com teto de luzes hexagonais" fetchpriority="high"></picture>
+    <canvas id="abre" aria-hidden="true"></canvas>
+    <div class="oferta" data-b="0">
+      <h1 id="h1">Seu carro com cara de novo</h1>
+      <div class="linha"><p>Lavagem técnica, polimento e vitrificação, com hora marcada.</p>
+      <div class="acoes"><a class="bt bt-c" href="#agendar">Agendar avaliação</a><a class="bt bt-l" href="#servicos">Ver serviços</a></div></div>
+    </div>
+    <p class="fala" data-b="1">A luz do estúdio mostra o que a sombra esconde.</p>
+    <p class="fala" data-b="2">Reflexo limpo é sinal de pintura lisa.</p>
+  </div>
+</section>
+
+<section class="hero" id="antes" aria-labelledby="t-antes">
+  <div class="cena" id="cena">
+    <picture><source media="(max-aspect-ratio:1/1)" srcset="img/hero-m-limpo.webp"><img src="img/hero-limpo.webp" width="1920" height="1080" alt="Carro esportivo verde polido em um estúdio claro" loading="lazy"></picture>
+    <picture class="sujo"><source media="(max-aspect-ratio:1/1)" srcset="img/hero-m-sujo.webp"><img src="img/hero-sujo.webp" width="1920" height="1080" alt="O mesmo carro coberto de poeira e barro" loading="lazy"></picture>
+    <i class="luz"></i>
+    <input type="range" id="corte" min="0" max="100" step="0.1" value="100" aria-label="Comparar o carro sujo com o carro limpo">
+    <span class="pega" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+  </div>
+  <div class="oferta"><h2 id="t-antes">O mesmo carro, antes e depois</h2><p>Arraste a barra para comparar.</p></div>
+</section>
+
+<section class="polir" id="polir" aria-labelledby="t-polir">
+  <div class="polir-t">
+    <h2 id="t-polir">Passe o dedo e tire os riscos</h2>
+    <p>Pano sujo e escova de lava-rápido deixam riscos em círculo. Na sombra eles somem, na luz aparecem todos. O polimento nivela o verniz e devolve o reflexo.</p>
+    <div class="acoes"><button class="bt bt-c" id="polir-tudo">Polir tudo</button><output id="polir-n" aria-live="polite">0% polido</output></div>
+  </div>
+  <div class="lousa"><canvas id="lousa" width="1440" height="1000" role="img" aria-label="Capô verde sob uma lâmpada, coberto de riscos circulares"></canvas></div>
+</section>
+
+<section class="cores" aria-labelledby="t-cores">
+  <h2 id="t-cores">Cor escura mostra mais risco</h2>
+  <div class="par" id="par">
+    <figure><img id="cor-1" src="img/cor-preto-1.webp" width="800" height="560" alt="Pintura preta com riscos circulares" loading="lazy"><figcaption>Antes</figcaption></figure>
+    <figure><img id="cor-0" src="img/cor-preto-0.webp" width="800" height="560" alt="Pintura preta depois do polimento" loading="lazy"><figcaption>Depois do polimento</figcaption></figure>
+  </div>
+  <div class="cores-b">
+    <div class="amostras" role="group" aria-label="Cor do carro">
+      <button data-cor="preto" aria-pressed="true"><img src="img/cor-preto-0.webp" alt="" width="80" height="56" loading="lazy">Preto</button>
+      <button data-cor="vermelho" aria-pressed="false"><img src="img/cor-vermelho-0.webp" alt="" width="80" height="56" loading="lazy">Vermelho</button>
+      <button data-cor="prata" aria-pressed="false"><img src="img/cor-prata-0.webp" alt="" width="80" height="56" loading="lazy">Prata</button>
+      <button data-cor="branco" aria-pressed="false"><img src="img/cor-branco-0.webp" alt="" width="80" height="56" loading="lazy">Branco</button>
+    </div>
+    <p id="cor-t" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="servicos" id="servicos" aria-labelledby="t-serv">
+  <h2 id="t-serv">O que fazemos no seu carro</h2>
+  <div class="serv-g">
+    <div class="serv-v" aria-hidden="true"><img class="on" src="img/lavagem.webp" alt="" loading="lazy"><img src="img/farol.webp" alt="" loading="lazy"><img src="img/gotas-s.webp" alt="" loading="lazy"><img src="img/interior.webp" alt="" loading="lazy"><img src="img/roda.webp" alt="" loading="lazy"></div>
+    <div class="serv-l">
+      <article><img src="img/lavagem.webp" alt="Lateral do carro, metade com barro e metade lavada" width="1200" height="900" loading="lazy"><h3>Lavagem técnica</h3><p>Pré-lavagem com espuma, luva macia e dois baldes. A sujeira sai sem ser esfregada na pintura.</p><dl><dt>Para quando</dt><dd>o carro está sujo, mas a pintura está boa</dd><dt>Tempo</dt><dd>cerca de 3 horas</dd></dl></article>
+      <article><img src="img/farol.webp" alt="Dianteira polida refletindo as luzes do estúdio" width="1200" height="900" loading="lazy"><h3>Polimento</h3><p>Medimos a espessura do verniz e polimos só o necessário para tirar riscos finos e manchas.</p><dl><dt>Para quando</dt><dd>a pintura perdeu o brilho ou mostra riscos na luz</dd><dt>Tempo</dt><dd>1 a 2 dias</dd></dl></article>
+      <article><img src="img/gotas-s.webp" alt="Gotas de água sobre a pintura verde" width="1200" height="900" loading="lazy"><h3>Vitrificação</h3><p>Camada de proteção aplicada depois do polimento. Facilita a lavagem e segura o brilho por mais tempo.</p><dl><dt>Para quando</dt><dd>o carro é novo ou acabou de ser polido</dd><dt>Tempo</dt><dd>1 dia, contando a secagem</dd></dl></article>
+      <article><img src="img/interior.webp" alt="Bancos de couro caramelo e preto vistos pela porta aberta" width="1440" height="1000" loading="lazy"><h3>Higienização interna</h3><p>Bancos, carpete, teto e painel. Extração nos tecidos, limpeza e hidratação no couro.</p><dl><dt>Para quando</dt><dd>há manchas, pelos ou cheiro no interior</dd><dt>Tempo</dt><dd>1 dia</dd></dl></article>
+      <article><img src="img/roda.webp" alt="Roda preta limpa com pinça de freio amarela" width="1200" height="900" loading="lazy"><h3>Rodas e faróis</h3><p>Remoção do pó de freio nas rodas e lixamento com proteção nos faróis amarelados.</p><dl><dt>Para quando</dt><dd>a roda está encardida ou o farol ilumina pouco</dd><dt>Tempo</dt><dd>meio dia</dd></dl></article>
+    </div>
+  </div>
+</section>
+
+<section class="gotas" aria-labelledby="t-gotas">
+  <img src="img/gotas.webp" alt="Gotas redondas de água paradas sobre a pintura vitrificada" width="1440" height="1000" loading="lazy">
+  <div><h2 id="t-gotas">Na pintura vitrificada, a água vira gota</h2><p>A água escorre levando parte da poeira, e a próxima lavagem fica mais rápida. A vitrificação não evita batida de pedra nem risco fundo.</p></div>
+</section>
+
+<section class="vistoria" id="vistoria" aria-labelledby="t-vist">
+  <div class="vist-t"><h2 id="t-vist">Primeiro, olhamos o carro inteiro</h2><p>A vistoria é feita com você. Gire o carro para ver o que conferimos em cada lado.</p></div>
+  <div class="giro" id="giro">
+    <canvas id="giro-c" width="1100" height="550" role="img" aria-label="Carro verde que gira conforme você arrasta"></canvas>
+    <input type="range" id="giro-r" min="0" max="35" step="1" value="0" aria-label="Girar o carro">
+  </div>
+  <div class="vist-b">
+    <div class="lados" role="group" aria-label="Lado do carro"><button data-q="0" aria-pressed="true">Frente</button><button data-q="12" aria-pressed="false">Lateral</button><button data-q="21" aria-pressed="false">Traseira</button><button data-q="30" aria-pressed="false">Outro lado</button></div>
+    <p id="giro-t" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="prazo" id="prazo" aria-labelledby="t-prazo">
+  <h2 id="t-prazo">Dois dias de polimento com vitrificação</h2>
+  <p class="intro">Exemplo de um carro médio. Você recebe fotos no fim de cada etapa.</p>
+  <div class="dias" id="dias"></div>
+</section>
+
+<section class="agendar" id="agendar" aria-labelledby="t-ag">
+  <div class="ag-t"><h2 id="t-ag">Conte o que incomoda no carro</h2><p>Montamos o pedido e sugerimos o serviço. O valor é passado depois da avaliação, que é gratuita.</p></div>
+  <form id="form" novalidate>
+    <fieldset><legend>O que você quer resolver?</legend><div class="ops" id="ops-q"></div><p class="erro" id="e-q" hidden>Marque pelo menos uma opção.</p></fieldset>
+    <fieldset><legend>Tamanho do carro</legend><div class="ops" id="ops-p"></div></fieldset>
+    <fieldset><legend>Dia da avaliação</legend><div class="ops" id="ops-d"></div></fieldset>
+    <div class="campos"><label>Seu nome<input name="nome" autocomplete="name" required aria-describedby="e-n"></label><label>Modelo do carro<input name="carro" placeholder="Ex.: Onix 2021" required aria-describedby="e-c"></label></div>
+    <p class="erro" id="e-n" hidden>Escreva seu nome.</p><p class="erro" id="e-c" hidden>Escreva o modelo do carro.</p>
+  </form>
+  <aside class="resumo" aria-labelledby="t-res"><h3 id="t-res">Seu pedido</h3><div class="zap" id="zap"></div><p id="previsao" aria-live="polite"></p><button class="bt bt-p" id="enviar" type="submit" form="form">Enviar pelo WhatsApp</button><small>Demonstração. Nenhuma mensagem é enviada.</small></aside>
+</section>
+
+<section class="duvidas" id="duvidas" aria-labelledby="t-duv">
+  <h2 id="t-duv">Dúvidas</h2>
+  <div>
+    <details><summary>O polimento tira qualquer risco?</summary><p>Não. Ele tira riscos que ficaram no verniz. Se a unha prende no risco, ele provavelmente chegou à tinta e pode precisar de pintura. Na vistoria mostramos quais saem.</p></details>
+    <details><summary>Posso polir o carro várias vezes?</summary><p>Cada polimento remove um pouco do verniz. Por isso medimos a espessura antes e usamos o produto menos abrasivo que resolva.</p></details>
+    <details><summary>Quando posso lavar depois da vitrificação?</summary><p>Depende do produto aplicado. Na entrega você recebe por escrito o prazo de cura e como lavar.</p></details>
+    <details><summary>Preciso deixar o carro no estúdio?</summary><p>Para lavagem, rodas e faróis, você busca no mesmo dia. Polimento e vitrificação passam a noite em local fechado.</p></details>
+    <details><summary>Este site é de uma empresa real?</summary><p>Não. A Verniz é um exemplo criado pela Duovance Digital para mostrar como pode ser o site de uma estética automotiva.</p></details>
+  </div>
+</section>
+
+<section class="fecho" aria-labelledby="t-fim">
+  <picture><source media="(max-aspect-ratio:1/1)" srcset="img/fim-m.webp"><img src="img/fim.webp" alt="Traseira do carro verde no estúdio escuro, com as lanternas acesas" width="1920" height="1080" loading="lazy"></picture>
+  <div><h2 id="t-fim">Traga o carro para uma avaliação</h2><a class="bt bt-c" href="#agendar">Escolher um dia</a>
+  <dl><dt>Segunda a sexta</dt><dd>8h às 18h</dd><dt>Sábado</dt><dd>8h às 13h</dd><dt>Domingo</dt><dd>Fechado</dd></dl></div>
+</section>
+</main>
+<footer><span class="marca">Verniz</span><p>Site demonstrativo criado pela Duovance Digital. A empresa, os prazos e os horários são fictícios. Imagens feitas em 3D. <a href="creditos.html">Créditos</a></p></footer>
+<dialog id="ok" aria-labelledby="t-ok"><h2 id="t-ok">Pedido montado</h2><p>Na versão real, o WhatsApp do estúdio abriria com esta mensagem:</p><div class="zap" id="zap2"></div><div class="acoes"><button class="bt bt-p" id="copiar">Copiar mensagem</button><button class="bt bt-l" id="fechar">Fechar</button></div></dialog>
+<script src="app.js" defer></script>
+</body>
+</html>
