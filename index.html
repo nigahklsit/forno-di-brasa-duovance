@@ -16,7 +16,7 @@
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className="js"</script>
-<link rel="stylesheet" href="estilo.css?v=3">
+<link rel="stylesheet" href="estilo.css?v=4">
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
@@ -31,16 +31,12 @@
 
 <main id="conteudo">
 <section class="palco" id="inicio" aria-labelledby="h1">
-  <div class="tela">
-    <picture><source media="(max-aspect-ratio:1/1)" srcset="abre/m00.webp"><img src="abre/d00.webp" width="1280" height="720" alt="Carro esportivo verde de frente, em um estúdio escuro com teto de luzes hexagonais" fetchpriority="high"></picture>
-    <canvas id="abre" aria-hidden="true"></canvas>
-    <div class="oferta" data-b="0">
-      <h1 id="h1">Seu carro com cara de novo</h1>
-      <div class="linha"><p>Lavagem técnica, polimento e vitrificação, com hora marcada.</p>
-      <div class="acoes"><a class="bt bt-c" href="#agendar">Agendar avaliação</a><a class="bt bt-l" href="#servicos">Ver serviços</a></div></div>
-    </div>
-    <p class="fala" data-b="1">A luz do estúdio mostra o que a sombra esconde.</p>
-    <p class="fala" data-b="2">Reflexo limpo é sinal de pintura lisa.</p>
+  <picture><source media="(max-aspect-ratio:1/1)" srcset="filme/m-inicio.webp"><img src="filme/d-inicio.webp" width="1280" height="720" alt="Carro esportivo verde de frente, em um estúdio escuro com teto de luzes hexagonais" fetchpriority="high"></picture>
+  <video id="filme" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+  <div class="oferta">
+    <h1 id="h1">Seu carro com cara de novo</h1>
+    <div class="linha"><p>Lavagem técnica, polimento e vitrificação, com hora marcada.</p>
+    <div class="acoes"><a class="bt bt-c" href="#agendar">Agendar avaliação</a><a class="bt bt-l" href="#servicos">Ver serviços</a></div></div>
   </div>
 </section>
 
@@ -102,11 +98,11 @@
 <section class="vistoria" id="vistoria" aria-labelledby="t-vist">
   <div class="vist-t"><h2 id="t-vist">Primeiro, olhamos o carro inteiro</h2><p>A vistoria é feita com você. Gire o carro para ver o que conferimos em cada lado.</p></div>
   <div class="giro" id="giro">
-    <canvas id="giro-c" width="1100" height="550" role="img" aria-label="Carro verde que gira conforme você arrasta"></canvas>
-    <input type="range" id="giro-r" min="0" max="35" step="1" value="0" aria-label="Girar o carro">
+    <canvas id="giro-c" width="800" height="400" role="img" aria-label="Carro verde que gira conforme você arrasta"></canvas>
+    <input type="range" id="giro-r" min="0" max="71" step="1" value="0" aria-label="Girar o carro">
   </div>
   <div class="vist-b">
-    <div class="lados" role="group" aria-label="Lado do carro"><button data-q="0" aria-pressed="true">Frente</button><button data-q="12" aria-pressed="false">Lateral</button><button data-q="21" aria-pressed="false">Traseira</button><button data-q="30" aria-pressed="false">Outro lado</button></div>
+    <div class="lados" role="group" aria-label="Lado do carro"><button data-q="0" aria-pressed="true">Frente</button><button data-q="24" aria-pressed="false">Lateral</button><button data-q="42" aria-pressed="false">Traseira</button><button data-q="60" aria-pressed="false">Outro lado</button></div>
     <p id="giro-t" aria-live="polite"></p>
   </div>
 </section>
@@ -148,6 +144,6 @@
 </main>
 <footer><span class="marca">Verniz</span><p>Site demonstrativo criado pela Duovance Digital. A empresa, os prazos e os horários são fictícios. Imagens feitas em 3D. <a href="creditos.html">Créditos</a></p></footer>
 <dialog id="ok" aria-labelledby="t-ok"><h2 id="t-ok">Pedido montado</h2><p>Na versão real, o WhatsApp do estúdio abriria com esta mensagem:</p><div class="zap" id="zap2"></div><div class="acoes"><button class="bt bt-p" id="copiar">Copiar mensagem</button><button class="bt bt-l" id="fechar">Fechar</button></div></dialog>
-<script src="app.js?v=3" defer></script>
+<script src="app.js?v=4" defer></script>
 </body>
 </html>

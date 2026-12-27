@@ -33,37 +33,16 @@ vendo(cena, () => {
 // quadros: baixa e decodifica fora da linha principal, para a rolagem nao travar
 const quadro = async u => { const b = await (await fetch(u)).blob(); if (self.createImageBitmap) try { return await createImageBitmap(b); } catch {} const i = new Image(); i.src = URL.createObjectURL(b); await i.decode(); return i; };
 const fila = async (l, n, fn) => { const q = [...l]; await Promise.all(Array.from({ length: n }, async () => { while (q.length) await fn(q.shift()).catch(() => {}); })); };
-const fraco = (navigator.deviceMemory || 8) <= 3 || navigator.connection?.saveData;
 
-// abertura: luzes acendem ao carregar (quadros 0 a 13) e a camera anda na rolagem (13 a 41)
+// abertura em video: o proprio aparelho decodifica, sem depender da rolagem
 {
-  const c = $('#abre'), x = c.getContext('2d', { alpha: false }), pal = $('.palco'), bs = $$('[data-b]', pal), ACESO = 13, FIM = 41;
-  const pe = innerWidth <= innerHeight, L = pe ? 'm' : 'd', P = pe ? 2 : 1, G = fraco ? 2 : 1, fs = {}; c.width = pe ? 540 : 1280; c.height = pe ? 960 : 720; c.style.visibility = 'hidden';
-  let atual = ACESO, luz = calmo ? ACESO : 0, t0 = 0, roda = 0, na = -1, H = 1, vis = true, ops = [1, 0, 0];
-  const mede = () => { H = Math.max(1, pal.offsetHeight - innerHeight); };
-  const perto = v => { let m = -1, d = 99; for (const k in fs) { const e = Math.abs(k - v); if (e < d) { d = e; m = +k; } } return m; };
-  const desenha = v => { const k = perto(v); if (k < 0 || k === na) return; x.drawImage(fs[k], 0, 0, c.width, c.height); if (na < 0) c.style.visibility = ''; na = k; };
-  const faixa = (p, a, b, d, e) => Math.min(1, Math.max(0, Math.min((p - a) / (b - a), (e - p) / (e - d))));
-  const opa = (i, v) => { v = Math.round(v * 50) / 50; if (v === ops[i]) return; ops[i] = v; bs[i].style.opacity = v; if (!i) bs[0].inert = v < .3; };
-  const passo = t => {
-    roda = 0; const p = calmo ? 0 : Math.min(1, Math.max(0, scrollY / H));
-    if (t0 && luz < ACESO) luz = p > .02 ? ACESO : Math.min(ACESO, (t - t0) / 1700 * ACESO);
-    if (luz < ACESO) { if (t0) { desenha(luz); pede(); } return; }
-    const alvo = ACESO + (FIM - ACESO) * Math.min(1, p / .92); atual += (alvo - atual) * .3; if (Math.abs(alvo - atual) < .2) atual = alvo;
-    desenha(Math.round(atual)); opa(0, 1 - faixa(p, .06, .2, 2, 3)); opa(1, faixa(p, .28, .38, .56, .64)); opa(2, faixa(p, .7, .8, 2, 3));
-    if (atual !== alvo) pede();
-  };
-  const pede = () => { if (vis && !roda) roda = requestAnimationFrame(passo); };
-  const pega = async i => { fs[i] = await quadro(`abre/${L}${String(i).padStart(2, '0')}.webp`); };
-  (async () => {
-    mede(); if (calmo) { await pega(ACESO); return pede(); }
-    const a = []; for (let i = ACESO; i >= 0; i -= P) a.unshift(i);
-    if (scrollY < H * .02) { await fila(a, 4, pega); t0 = performance.now(); pede(); await new Promise(r => setTimeout(r, 1900)); for (const k of a) if (k < ACESO) { fs[k]?.close?.(); delete fs[k]; } } else await pega(ACESO);
-    luz = ACESO; const o = []; for (const g of [8, 4, 2, 1]) if (g >= G) for (let i = ACESO + g; i <= FIM; i += g) if (!o.includes(i)) o.push(i);
-    await fila(o, 3, async i => { await pega(i); }); na = -1; pede();
-  })().catch(() => {});
-  new IntersectionObserver(e => { vis = e[0].isIntersecting; pede(); }).observe(pal);
-  addEventListener('scroll', pede, { passive: true }); addEventListener('resize', () => { mede(); pede(); });
+  const v = $('#filme'), L = innerWidth <= innerHeight ? 'm' : 'd', foto = $('.palco picture img');
+  const parado = () => { $$('.palco source').forEach(e => e.remove()); foto.src = `filme/${L}-aceso.webp`; v.remove(); };
+  if (calmo) parado(); else {
+    v.muted = true; v.src = `filme/${L}.mp4`; v.addEventListener('playing', () => v.classList.add('on'), { once: true }); v.addEventListener('error', parado, { once: true });
+    v.play().catch(e => { if (e.name === 'NotAllowedError') parado(); });
+    new IntersectionObserver(e => { if (!v.isConnected || v.ended) return; if (e[0].isIntersecting) v.play().catch(() => {}); else v.pause(); }).observe($('.palco'));
+  }
 }
 
 // titulos entram ao aparecer
@@ -111,13 +90,13 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) $('#t-polir').textCo
 
 // giro
 {
-  const c = $('#giro-c'), x = c.getContext('2d', { alpha: false }), pq = innerWidth <= 860, r = $('#giro-r'), g = $('#giro'), t = $('#giro-t'), bs = $$('.lados button'), N = 36, fs = [];
+  const c = $('#giro-c'), x = c.getContext('2d', { alpha: false }), pq = innerWidth <= 860, r = $('#giro-r'), g = $('#giro'), t = $('#giro-t'), bs = $$('.lados button'), N = 72, fs = [];
   const T = ['Faróis amarelados, marcas de inseto e pontos onde pedra bateu.', 'Portas e para-lamas: riscos finos, marcas de estacionamento e barro atrás das rodas.', 'Tampa e para-choque: riscos de bagagem e manchas de escapamento.', 'O outro lado, com a mesma luz, para comparar o brilho das duas laterais.'];
-  c.width = pq ? 640 : 1000; c.height = pq ? 320 : 500; x.fillStyle = '#ced0cf'; x.fillRect(0, 0, c.width, c.height);
+  c.width = pq ? 560 : 800; c.height = pq ? 280 : 400; x.fillStyle = '#ced0cf'; x.fillRect(0, 0, c.width, c.height);
   let q = 0, anim = 0, toque = false, na = -1;
-  const lado = i => i === 35 || i <= 8 ? 0 : i <= 16 ? 1 : i <= 26 ? 2 : 3;
-  const mostra = v => { q = ((v % N) + N) % N; const i = Math.round(q) % N, f = fs[i]; if (f && i !== na) { x.drawImage(f, 0, 0, c.width, c.height); na = i; } if (+r.value !== i) r.value = i; const l = lado(i); if (t.dataset.l !== '' + l) { t.dataset.l = l; t.textContent = T[l]; r.setAttribute('aria-valuetext', bs[l].textContent); bs.forEach((b, k) => b.setAttribute('aria-pressed', k === l)); } };
-  const vai = d => { cancelAnimationFrame(anim); const a = q; let k = ((d - a) % N + N) % N; if (k > N / 2) k -= N; if (calmo) return mostra(d); const t0 = performance.now(), dur = 300 + Math.abs(k) * 60; const f = n => { const p = Math.min(1, (n - t0) / dur), e = p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2; mostra(a + k * e); if (p < 1) anim = requestAnimationFrame(f); }; anim = requestAnimationFrame(f); };
+  const lado = i => i >= 69 || i <= 17 ? 0 : i <= 33 ? 1 : i <= 53 ? 2 : 3;
+  const mostra = v => { q = ((v % N) + N) % N; const i = Math.round(q) % N, f = fs[i] || fs[i - i % 2] || fs[i - i % 6]; if (f && i !== na) { x.drawImage(f, 0, 0, c.width, c.height); na = i; } if (+r.value !== i) r.value = i; const l = lado(i); if (t.dataset.l !== '' + l) { t.dataset.l = l; t.textContent = T[l]; r.setAttribute('aria-valuetext', bs[l].textContent); bs.forEach((b, k) => b.setAttribute('aria-pressed', k === l)); } };
+  const vai = d => { cancelAnimationFrame(anim); const a = q; let k = ((d - a) % N + N) % N; if (k > N / 2) k -= N; if (calmo) return mostra(d); const t0 = performance.now(), dur = 300 + Math.abs(k) * 42; const f = n => { const p = Math.min(1, (n - t0) / dur), e = p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2; mostra(a + k * e); if (p < 1) anim = requestAnimationFrame(f); }; anim = requestAnimationFrame(f); };
   bs.forEach(b => b.onclick = () => { toque = true; vai(+b.dataset.q); });
   let p0 = null, q0 = 0, larg = 1;
   r.addEventListener('pointerdown', e => { toque = true; cancelAnimationFrame(anim); p0 = e.clientX; q0 = q; larg = Math.min(g.clientWidth, 1100); r.setPointerCapture(e.pointerId); if (e.pointerType === 'mouse') e.preventDefault(); r.focus({ preventScroll: true }); });
@@ -125,7 +104,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) $('#t-polir').textCo
   r.addEventListener('input', () => { if (p0 === null) mostra(+r.value); else r.value = Math.round(q) % N; });
   mostra(0);
   let mx = null; r.addEventListener('pointermove', e => { if (p0 === null) return; if (mx === null) requestAnimationFrame(() => { if (p0 !== null) mostra(q0 + (mx - p0) / larg * N * .8); mx = null; }); mx = e.clientX; });
-  perto(g, async () => { const o = []; for (const s of [6, 3, 1]) for (let i = 0; i < N; i += s) if (!o.includes(i)) o.push(i); await fila(o, 3, async i => { fs[i] = await quadro(`giro/${pq ? 'm' : 'd'}${String(i).padStart(2, '0')}.webp`); if (i === Math.round(q) % N) mostra(q); }); if (!toque && !calmo) vendo(g, () => { if (!toque) vai(12); }, .6); });
+  perto(g, async () => { const o = []; for (const s of [6, 2, 1]) for (let i = 0; i < N; i += s) if (!o.includes(i)) o.push(i); await fila(o, 3, async i => { fs[i] = await quadro(`giro/${pq ? 'm' : 'd'}${String(i).padStart(2, '0')}.webp`); na = -1; mostra(q); }); if (!toque && !calmo) vendo(g, () => { if (!toque) vai(24); }, .6); });
 }
 
 // prazo
