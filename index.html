@@ -17,12 +17,12 @@
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className="js"</script>
-<link rel="stylesheet" href="estilo.css?v=6">
+<link rel="stylesheet" href="estilo.css?v=7">
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 <header class="topo" id="topo">
-  <a class="marca" href="#inicio">Verniz</a>
+  <a class="marca" href="#inicio" translate="no">Verniz</a>
   <nav id="menu" aria-label="Principal">
     <a href="#servicos">Serviços</a><a href="#vistoria">Vistoria</a><a href="#prazo">Prazo</a><a href="#duvidas">Dúvidas</a>
   </nav>
@@ -55,9 +55,9 @@
   <div class="polir-t">
     <h2 id="t-polir">Passe o dedo e tire os riscos</h2>
     <p>Pano sujo e escova de lava-rápido deixam riscos em círculo. Na sombra eles somem, na luz aparecem todos. O polimento nivela o verniz e devolve o reflexo.</p>
-    <div class="acoes"><button class="bt bt-c" id="polir-tudo">Polir tudo</button><output id="polir-n" aria-live="polite">0% polido</output></div>
+    <div class="acoes"><button class="bt bt-c" id="polir-tudo">Polir tudo</button><output id="polir-n" aria-live="off">0% polido</output></div>
   </div>
-  <div class="lousa"><img id="polida" alt=""><canvas id="lousa" width="1440" height="1000" role="img" aria-label="Capô verde sob uma lâmpada, coberto de riscos circulares"></canvas></div>
+  <div class="lousa"><img id="polida" alt="" width="1440" height="1000"><canvas id="lousa" width="1440" height="1000" role="img" aria-label="Capô verde sob uma lâmpada, coberto de riscos circulares"></canvas></div>
 </section>
 
 <section class="cores" aria-labelledby="t-cores">
@@ -80,10 +80,10 @@
 <section class="servicos" id="servicos" aria-labelledby="t-serv">
   <h2 id="t-serv">O que fazemos no seu carro</h2>
   <div class="serv-g">
-    <div class="serv-v" aria-hidden="true"><img class="on" data-g="img/lavagem.webp" alt=""><img data-g="img/farol.webp" alt=""><img data-g="img/gotas-s.webp" alt=""><img data-g="img/interior.webp" alt=""><img data-g="img/roda.webp" alt=""></div>
+    <div class="serv-v" aria-hidden="true"><img class="on" data-g="img/lavagem.webp" alt="" width="1200" height="900"><img data-g="img/farol.webp" alt="" width="1200" height="900"><img data-g="img/gotas-s.webp" alt="" width="1200" height="900"><img data-g="img/interior.webp" alt="" width="1200" height="900"><img data-g="img/roda.webp" alt="" width="1200" height="900"></div>
     <div class="serv-l">
-      <article><img srcset="img/lavagem-p.webp 760w, img/lavagem.webp 1200w" sizes="(max-width:860px) 92vw, 1px" src="img/lavagem-p.webp" alt="Lateral do carro, metade com barro e metade lavada" width="1200" height="900" loading="lazy" decoding="async"><h3>Lavagem técnica</h3><p>Pré-lavagem com espuma, luva macia e dois baldes. A sujeira sai sem ser esfregada na pintura.</p><dl><dt>Para quando</dt><dd>o carro está sujo, mas a pintura está boa</dd><dt>Tempo</dt><dd>cerca de 3 horas</dd></dl></article>
-      <article><img srcset="img/farol-p.webp 760w, img/farol.webp 1200w" sizes="(max-width:860px) 92vw, 1px" src="img/farol-p.webp" alt="Dianteira polida refletindo as luzes do estúdio" width="1200" height="900" loading="lazy" decoding="async"><h3>Polimento</h3><p>Medimos a espessura do verniz e polimos só o necessário para tirar riscos finos e manchas.</p><dl><dt>Para quando</dt><dd>a pintura perdeu o brilho ou mostra riscos na luz</dd><dt>Tempo</dt><dd>1 a 2 dias</dd></dl></article>
+      <article><img srcset="img/lavagem-p.webp 760w, img/lavagem.webp 1200w" sizes="(max-width:860px) 92vw, 1px" src="img/lavagem-p.webp" alt="Lateral do carro, metade com barro e metade lavada" width="1200" height="900" loading="lazy" decoding="async"><h3>Lavagem técnica</h3><p>Pré-lavagem com espuma, luva macia e dois baldes. A sujeira sai sem ser esfregada na pintura.</p><dl><dt>Para quando</dt><dd>o carro está sujo, mas a pintura está boa</dd><dt>Tempo</dt><dd>cerca de 3 horas</dd></dl></article>
+      <article><img srcset="img/farol-p.webp 760w, img/farol.webp 1200w" sizes="(max-width:860px) 92vw, 1px" src="img/farol-p.webp" alt="Dianteira polida refletindo as luzes do estúdio" width="1200" height="900" loading="lazy" decoding="async"><h3>Polimento</h3><p>Medimos a espessura do verniz e polimos só o necessário para tirar riscos finos e manchas.</p><dl><dt>Para quando</dt><dd>a pintura perdeu o brilho ou mostra riscos na luz</dd><dt>Tempo</dt><dd>1 a 2 dias</dd></dl></article>
       <article><img srcset="img/gotas-s-p.webp 760w, img/gotas-s.webp 1200w" sizes="(max-width:860px) 92vw, 1px" src="img/gotas-s-p.webp" alt="Gotas de água sobre a pintura verde" width="1200" height="900" loading="lazy" decoding="async"><h3>Vitrificação</h3><p>Camada de proteção aplicada depois do polimento. Facilita a lavagem e segura o brilho por mais tempo.</p><dl><dt>Para quando</dt><dd>o carro é novo ou acabou de ser polido</dd><dt>Tempo</dt><dd>1 dia, contando a secagem</dd></dl></article>
       <article><img srcset="img/interior-p.webp 760w, img/interior.webp 1200w" sizes="(max-width:860px) 92vw, 1px" src="img/interior-p.webp" alt="Bancos de couro caramelo e preto vistos pela porta aberta" width="1440" height="1000" loading="lazy" decoding="async"><h3>Higienização interna</h3><p>Bancos, carpete, teto e painel. Extração nos tecidos, limpeza e hidratação no couro.</p><dl><dt>Para quando</dt><dd>há manchas, pelos ou cheiro no interior</dd><dt>Tempo</dt><dd>1 dia</dd></dl></article>
       <article><img srcset="img/roda-p.webp 760w, img/roda.webp 1200w" sizes="(max-width:860px) 92vw, 1px" src="img/roda-p.webp" alt="Roda preta limpa com pinça de freio amarela" width="1200" height="900" loading="lazy" decoding="async"><h3>Rodas e faróis</h3><p>Remoção do pó de freio nas rodas e lixamento com proteção nos faróis amarelados.</p><dl><dt>Para quando</dt><dd>a roda está encardida ou o farol ilumina pouco</dd><dt>Tempo</dt><dd>meio dia</dd></dl></article>
@@ -128,10 +128,10 @@
 <section class="fecho" id="contato" aria-labelledby="t-fim">
   <picture><source media="(max-aspect-ratio:1/1)" srcset="img/fim-m.webp"><img src="img/fim.webp" alt="Traseira do carro verde no estúdio escuro, com as lanternas acesas" width="1920" height="1080" loading="lazy" decoding="async"></picture>
   <div><h2 id="t-fim">Entre em contato</h2><p class="fone">(11) 90000-4827</p><p>Telefone e WhatsApp</p>
-  <dl><dt>Segunda a sexta</dt><dd>8h às 18h</dd><dt>Sábado</dt><dd>8h às 13h</dd><dt>Domingo</dt><dd>Fechado</dd></dl></div>
+  <dl><dt>Segunda a sexta</dt><dd>8h às 18h</dd><dt>Sábado</dt><dd>8h às 13h</dd><dt>Domingo</dt><dd>Fechado</dd></dl></div>
 </section>
 </main>
-<footer><span class="marca">Verniz</span><p>Site demonstrativo criado pela Duovance Digital. A empresa, o telefone, os prazos e os horários são fictícios. Imagens feitas em 3D. <a href="creditos.html">Créditos</a></p></footer>
-<script src="app.js?v=6" defer></script>
+<footer><span class="marca" translate="no">Verniz</span><p>Site demonstrativo criado pela Duovance Digital. A empresa, o telefone, os prazos e os horários são fictícios. Imagens feitas em 3D. <a href="creditos.html">Créditos</a></p></footer>
+<script src="app.js?v=7" defer></script>
 </body>
 </html>

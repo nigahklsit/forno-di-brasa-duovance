@@ -37,7 +37,7 @@ const fila = async (l, n, fn) => { const q = [...l]; await Promise.all(Array.fro
   const v = $('#filme'), L = innerWidth <= innerHeight ? 'm' : 'd', foto = $('.palco picture img');
   const parado = () => { $$('.palco source').forEach(e => e.remove()); foto.src = `filme/${L}-aceso.webp`; v.remove(); };
   if (calmo) parado(); else {
-    v.muted = true; v.src = `filme/${L}.mp4?5`; v.addEventListener('playing', () => v.classList.add('on'), { once: true }); v.addEventListener('error', parado, { once: true });
+    v.muted = true; v.src = `filme/${L}.mp4?7`; v.addEventListener('playing', () => v.classList.add('on'), { once: true }); v.addEventListener('error', parado, { once: true });
     v.play().catch(e => { if (e.name === 'NotAllowedError') parado(); });
     new IntersectionObserver(e => { if (!v.isConnected || v.ended) return; if (e[0].isIntersecting) v.play().catch(() => {}); else v.pause(); }).observe($('.palco'));
   }
