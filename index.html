@@ -16,7 +16,7 @@
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className="js"</script>
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
@@ -32,7 +32,7 @@
 <main id="conteudo">
 <section class="palco" id="inicio" aria-labelledby="h1">
   <div class="tela">
-    <picture><source media="(max-aspect-ratio:1/1)" srcset="abre/m00.webp"><img src="abre/d00.webp" width="1600" height="900" alt="Carro esportivo verde de frente, em um estúdio escuro com teto de luzes hexagonais" fetchpriority="high"></picture>
+    <picture><source media="(max-aspect-ratio:1/1)" srcset="abre/m00.webp"><img src="abre/d00.webp" width="1280" height="720" alt="Carro esportivo verde de frente, em um estúdio escuro com teto de luzes hexagonais" fetchpriority="high"></picture>
     <canvas id="abre" aria-hidden="true"></canvas>
     <div class="oferta" data-b="0">
       <h1 id="h1">Seu carro com cara de novo</h1>
@@ -46,11 +46,10 @@
 
 <section class="hero" id="antes" aria-labelledby="t-antes">
   <div class="cena" id="cena">
-    <picture><source media="(max-aspect-ratio:1/1)" srcset="img/hero-m-limpo.webp"><img src="img/hero-limpo.webp" width="1920" height="1080" alt="Carro esportivo verde polido em um estúdio claro" loading="lazy"></picture>
-    <picture class="sujo"><source media="(max-aspect-ratio:1/1)" srcset="img/hero-m-sujo.webp"><img src="img/hero-sujo.webp" width="1920" height="1080" alt="O mesmo carro coberto de poeira e barro" loading="lazy"></picture>
-    <i class="luz"></i>
+    <picture><source media="(max-aspect-ratio:1/1)" srcset="img/hero-m-limpo.webp"><img src="img/hero-limpo.webp" width="1920" height="1080" alt="Carro esportivo verde polido em um estúdio claro" loading="lazy" decoding="async"></picture>
+    <picture class="sujo"><source media="(max-aspect-ratio:1/1)" srcset="img/hero-m-sujo.webp"><img src="img/hero-sujo.webp" width="1920" height="1080" alt="O mesmo carro coberto de poeira e barro" loading="lazy" decoding="async"></picture>
+    <div class="fio" aria-hidden="true"><i class="luz"></i><span class="pega"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
     <input type="range" id="corte" min="0" max="100" step="0.1" value="100" aria-label="Comparar o carro sujo com o carro limpo">
-    <span class="pega" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
   </div>
   <div class="oferta"><h2 id="t-antes">O mesmo carro, antes e depois</h2><p>Arraste a barra para comparar.</p></div>
 </section>
@@ -61,21 +60,21 @@
     <p>Pano sujo e escova de lava-rápido deixam riscos em círculo. Na sombra eles somem, na luz aparecem todos. O polimento nivela o verniz e devolve o reflexo.</p>
     <div class="acoes"><button class="bt bt-c" id="polir-tudo">Polir tudo</button><output id="polir-n" aria-live="polite">0% polido</output></div>
   </div>
-  <div class="lousa"><canvas id="lousa" width="1440" height="1000" role="img" aria-label="Capô verde sob uma lâmpada, coberto de riscos circulares"></canvas></div>
+  <div class="lousa"><img id="polida" alt=""><canvas id="lousa" width="1440" height="1000" role="img" aria-label="Capô verde sob uma lâmpada, coberto de riscos circulares"></canvas></div>
 </section>
 
 <section class="cores" aria-labelledby="t-cores">
   <h2 id="t-cores">Cor escura mostra mais risco</h2>
   <div class="par" id="par">
-    <figure><img id="cor-1" src="img/cor-preto-1.webp" width="800" height="560" alt="Pintura preta com riscos circulares" loading="lazy"><figcaption>Antes</figcaption></figure>
-    <figure><img id="cor-0" src="img/cor-preto-0.webp" width="800" height="560" alt="Pintura preta depois do polimento" loading="lazy"><figcaption>Depois do polimento</figcaption></figure>
+    <figure><img id="cor-1" src="img/cor-preto-1.webp" width="800" height="560" alt="Pintura preta com riscos circulares" loading="lazy" decoding="async"><figcaption>Antes</figcaption></figure>
+    <figure><img id="cor-0" src="img/cor-preto-0.webp" width="800" height="560" alt="Pintura preta depois do polimento" loading="lazy" decoding="async"><figcaption>Depois do polimento</figcaption></figure>
   </div>
   <div class="cores-b">
     <div class="amostras" role="group" aria-label="Cor do carro">
-      <button data-cor="preto" aria-pressed="true"><img src="img/cor-preto-0.webp" alt="" width="80" height="56" loading="lazy">Preto</button>
-      <button data-cor="vermelho" aria-pressed="false"><img src="img/cor-vermelho-0.webp" alt="" width="80" height="56" loading="lazy">Vermelho</button>
-      <button data-cor="prata" aria-pressed="false"><img src="img/cor-prata-0.webp" alt="" width="80" height="56" loading="lazy">Prata</button>
-      <button data-cor="branco" aria-pressed="false"><img src="img/cor-branco-0.webp" alt="" width="80" height="56" loading="lazy">Branco</button>
+      <button data-cor="preto" aria-pressed="true"><img src="img/mini-preto.webp" alt="" width="80" height="56" loading="lazy" decoding="async">Preto</button>
+      <button data-cor="vermelho" aria-pressed="false"><img src="img/mini-vermelho.webp" alt="" width="80" height="56" loading="lazy" decoding="async">Vermelho</button>
+      <button data-cor="prata" aria-pressed="false"><img src="img/mini-prata.webp" alt="" width="80" height="56" loading="lazy" decoding="async">Prata</button>
+      <button data-cor="branco" aria-pressed="false"><img src="img/mini-branco.webp" alt="" width="80" height="56" loading="lazy" decoding="async">Branco</button>
     </div>
     <p id="cor-t" aria-live="polite"></p>
   </div>
@@ -84,19 +83,19 @@
 <section class="servicos" id="servicos" aria-labelledby="t-serv">
   <h2 id="t-serv">O que fazemos no seu carro</h2>
   <div class="serv-g">
-    <div class="serv-v" aria-hidden="true"><img class="on" src="img/lavagem.webp" alt="" loading="lazy"><img src="img/farol.webp" alt="" loading="lazy"><img src="img/gotas-s.webp" alt="" loading="lazy"><img src="img/interior.webp" alt="" loading="lazy"><img src="img/roda.webp" alt="" loading="lazy"></div>
+    <div class="serv-v" aria-hidden="true"><img class="on" data-g="img/lavagem.webp" alt=""><img data-g="img/farol.webp" alt=""><img data-g="img/gotas-s.webp" alt=""><img data-g="img/interior.webp" alt=""><img data-g="img/roda.webp" alt=""></div>
     <div class="serv-l">
-      <article><img src="img/lavagem.webp" alt="Lateral do carro, metade com barro e metade lavada" width="1200" height="900" loading="lazy"><h3>Lavagem técnica</h3><p>Pré-lavagem com espuma, luva macia e dois baldes. A sujeira sai sem ser esfregada na pintura.</p><dl><dt>Para quando</dt><dd>o carro está sujo, mas a pintura está boa</dd><dt>Tempo</dt><dd>cerca de 3 horas</dd></dl></article>
-      <article><img src="img/farol.webp" alt="Dianteira polida refletindo as luzes do estúdio" width="1200" height="900" loading="lazy"><h3>Polimento</h3><p>Medimos a espessura do verniz e polimos só o necessário para tirar riscos finos e manchas.</p><dl><dt>Para quando</dt><dd>a pintura perdeu o brilho ou mostra riscos na luz</dd><dt>Tempo</dt><dd>1 a 2 dias</dd></dl></article>
-      <article><img src="img/gotas-s.webp" alt="Gotas de água sobre a pintura verde" width="1200" height="900" loading="lazy"><h3>Vitrificação</h3><p>Camada de proteção aplicada depois do polimento. Facilita a lavagem e segura o brilho por mais tempo.</p><dl><dt>Para quando</dt><dd>o carro é novo ou acabou de ser polido</dd><dt>Tempo</dt><dd>1 dia, contando a secagem</dd></dl></article>
-      <article><img src="img/interior.webp" alt="Bancos de couro caramelo e preto vistos pela porta aberta" width="1440" height="1000" loading="lazy"><h3>Higienização interna</h3><p>Bancos, carpete, teto e painel. Extração nos tecidos, limpeza e hidratação no couro.</p><dl><dt>Para quando</dt><dd>há manchas, pelos ou cheiro no interior</dd><dt>Tempo</dt><dd>1 dia</dd></dl></article>
-      <article><img src="img/roda.webp" alt="Roda preta limpa com pinça de freio amarela" width="1200" height="900" loading="lazy"><h3>Rodas e faróis</h3><p>Remoção do pó de freio nas rodas e lixamento com proteção nos faróis amarelados.</p><dl><dt>Para quando</dt><dd>a roda está encardida ou o farol ilumina pouco</dd><dt>Tempo</dt><dd>meio dia</dd></dl></article>
+      <article><img srcset="img/lavagem-p.webp 760w, img/lavagem.webp 1200w" sizes="(max-width:860px) 92vw, 1px" src="img/lavagem-p.webp" alt="Lateral do carro, metade com barro e metade lavada" width="1200" height="900" loading="lazy" decoding="async"><h3>Lavagem técnica</h3><p>Pré-lavagem com espuma, luva macia e dois baldes. A sujeira sai sem ser esfregada na pintura.</p><dl><dt>Para quando</dt><dd>o carro está sujo, mas a pintura está boa</dd><dt>Tempo</dt><dd>cerca de 3 horas</dd></dl></article>
+      <article><img srcset="img/farol-p.webp 760w, img/farol.webp 1200w" sizes="(max-width:860px) 92vw, 1px" src="img/farol-p.webp" alt="Dianteira polida refletindo as luzes do estúdio" width="1200" height="900" loading="lazy" decoding="async"><h3>Polimento</h3><p>Medimos a espessura do verniz e polimos só o necessário para tirar riscos finos e manchas.</p><dl><dt>Para quando</dt><dd>a pintura perdeu o brilho ou mostra riscos na luz</dd><dt>Tempo</dt><dd>1 a 2 dias</dd></dl></article>
+      <article><img srcset="img/gotas-s-p.webp 760w, img/gotas-s.webp 1200w" sizes="(max-width:860px) 92vw, 1px" src="img/gotas-s-p.webp" alt="Gotas de água sobre a pintura verde" width="1200" height="900" loading="lazy" decoding="async"><h3>Vitrificação</h3><p>Camada de proteção aplicada depois do polimento. Facilita a lavagem e segura o brilho por mais tempo.</p><dl><dt>Para quando</dt><dd>o carro é novo ou acabou de ser polido</dd><dt>Tempo</dt><dd>1 dia, contando a secagem</dd></dl></article>
+      <article><img srcset="img/interior-p.webp 760w, img/interior.webp 1200w" sizes="(max-width:860px) 92vw, 1px" src="img/interior-p.webp" alt="Bancos de couro caramelo e preto vistos pela porta aberta" width="1440" height="1000" loading="lazy" decoding="async"><h3>Higienização interna</h3><p>Bancos, carpete, teto e painel. Extração nos tecidos, limpeza e hidratação no couro.</p><dl><dt>Para quando</dt><dd>há manchas, pelos ou cheiro no interior</dd><dt>Tempo</dt><dd>1 dia</dd></dl></article>
+      <article><img srcset="img/roda-p.webp 760w, img/roda.webp 1200w" sizes="(max-width:860px) 92vw, 1px" src="img/roda-p.webp" alt="Roda preta limpa com pinça de freio amarela" width="1200" height="900" loading="lazy" decoding="async"><h3>Rodas e faróis</h3><p>Remoção do pó de freio nas rodas e lixamento com proteção nos faróis amarelados.</p><dl><dt>Para quando</dt><dd>a roda está encardida ou o farol ilumina pouco</dd><dt>Tempo</dt><dd>meio dia</dd></dl></article>
     </div>
   </div>
 </section>
 
 <section class="gotas" aria-labelledby="t-gotas">
-  <img src="img/gotas.webp" alt="Gotas redondas de água paradas sobre a pintura vitrificada" width="1440" height="1000" loading="lazy">
+  <img srcset="img/gotas-p.webp 800w, img/gotas.webp 1440w" sizes="(max-width:860px) 800px, 100vw" src="img/gotas.webp" alt="Gotas redondas de água paradas sobre a pintura vitrificada" width="1440" height="1000" loading="lazy" decoding="async">
   <div><h2 id="t-gotas">Na pintura vitrificada, a água vira gota</h2><p>A água escorre levando parte da poeira, e a próxima lavagem fica mais rápida. A vitrificação não evita batida de pedra nem risco fundo.</p></div>
 </section>
 
@@ -142,13 +141,13 @@
 </section>
 
 <section class="fecho" aria-labelledby="t-fim">
-  <picture><source media="(max-aspect-ratio:1/1)" srcset="img/fim-m.webp"><img src="img/fim.webp" alt="Traseira do carro verde no estúdio escuro, com as lanternas acesas" width="1920" height="1080" loading="lazy"></picture>
+  <picture><source media="(max-aspect-ratio:1/1)" srcset="img/fim-m.webp"><img src="img/fim.webp" alt="Traseira do carro verde no estúdio escuro, com as lanternas acesas" width="1920" height="1080" loading="lazy" decoding="async"></picture>
   <div><h2 id="t-fim">Traga o carro para uma avaliação</h2><a class="bt bt-c" href="#agendar">Escolher um dia</a>
   <dl><dt>Segunda a sexta</dt><dd>8h às 18h</dd><dt>Sábado</dt><dd>8h às 13h</dd><dt>Domingo</dt><dd>Fechado</dd></dl></div>
 </section>
 </main>
 <footer><span class="marca">Verniz</span><p>Site demonstrativo criado pela Duovance Digital. A empresa, os prazos e os horários são fictícios. Imagens feitas em 3D. <a href="creditos.html">Créditos</a></p></footer>
 <dialog id="ok" aria-labelledby="t-ok"><h2 id="t-ok">Pedido montado</h2><p>Na versão real, o WhatsApp do estúdio abriria com esta mensagem:</p><div class="zap" id="zap2"></div><div class="acoes"><button class="bt bt-p" id="copiar">Copiar mensagem</button><button class="bt bt-l" id="fechar">Fechar</button></div></dialog>
-<script src="app.js" defer></script>
+<script src="app.js?v=3" defer></script>
 </body>
 </html>
