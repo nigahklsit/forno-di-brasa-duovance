@@ -1,5 +1,3 @@
-// Demonstração: deixe vazio para simular. Para uso real, coloque o número com DDI e DDD (ex.: 5511999999999).
-const WHATSAPP = '';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -112,40 +110,6 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) $('#t-polir').textCo
   const D = [['Dia 1', [['8h', 1, 'Vistoria', '#0c3527'], ['9h', 3, 'Lavagem e descontaminação', '#14513b'], ['12h', 1, 'Pausa', '#cfd3d0', 'var(--sub)'], ['13h', 5, 'Polimento de corte', '#06120e']]], ['Dia 2', [['8h', 3, 'Refino do brilho', '#14513b'], ['11h', 1, 'Limpeza', '#0c3527'], ['12h', 1, 'Pausa', '#cfd3d0', 'var(--sub)'], ['13h', 2, 'Vitrificação', '#d9974f', '#160d04'], ['15h', 2, 'Secagem', '#b9762f', '#120a02'], ['17h', 1, 'Entrega', '#06120e']]]];
   $('#dias').innerHTML = D.map(([d, e]) => `<div class="dia"><h3>${d}</h3><ol>${e.map(([h, n, t, c, x], i) => `<li style="--i:${i};--h:${n};grid-column:span ${n * 2};--et:${c}${x ? `;--ct:${x}` : ''}"><time>${h}</time><b>${t}</b></li>`).join('')}</ol></div>`).join('');
   $$('.dia').forEach(d => vendo(d, () => d.classList.add('vi'), .25));
-}
-
-// pedido
-{
-  const Q = [['suj', 'Só está sujo', 'sujeira'], ['ris', 'Riscos finos'], ['bri', 'Pintura sem brilho'], ['pro', 'Quero proteger a pintura', 'proteção da pintura'], ['int', 'Manchas ou cheiro por dentro'], ['far', 'Farol amarelado']];
-  const P = [['Pequeno', 'hatch ou sedã compacto', .85], ['Médio', 'sedã ou SUV compacto', 1], ['Grande', 'SUV ou picape', 1.3]];
-  const S = { lav: ['Lavagem técnica', 3], pol: ['Polimento', 8], vit: ['Vitrificação', 5], int: ['Higienização interna', 7], far: ['Restauração de faróis', 3] };
-  const dias = []; for (let d = new Date(), i = 0; dias.length < 5; i++) { d.setDate(d.getDate() + 1); if (d.getDay() && !['1/1', '25/12'].includes(d.getDate() + '/' + (d.getMonth() + 1))) dias.push(d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })); }
-  const curto = s => { const [a, b] = s.split(', '); return a.replace('-feira', '').replace(/^./, c => c.toUpperCase()) + ', ' + b.replace(' de ', ' de '); };
-  const op = (t, n, v, l, c) => `<label><input type="${t}" name="${n}" value="${v}"${c ? ' checked' : ''}>${l}</label>`;
-  $('#ops-q').innerHTML = Q.map(([v, l]) => op('checkbox', 'q', v, l)).join('');
-  $('#ops-p').innerHTML = P.map(([v, l], i) => op('radio', 'porte', i, `${v}, ${l}`, i === 1)).join('');
-  $('#ops-d').innerHTML = dias.map((v, i) => op('radio', 'dia', i, curto(v), !i)).join('');
-  const form = $('#form'), zap = $('#zap'), prev = $('#previsao');
-  const lista = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a.at(-1);
-  const calc = () => {
-    const f = new FormData(form), q = f.getAll('q'), tem = k => q.includes(k), s = [];
-    if (tem('ris') || tem('bri')) s.push('pol'); if (tem('pro')) s.push('vit'); if (tem('int')) s.push('int'); if (tem('far')) s.push('far'); if (tem('suj') && !s.includes('pol') && !s.includes('vit')) s.unshift('lav');
-    const po = P[+f.get('porte')], h = s.reduce((a, k) => a + S[k][1] + 0, 0) * po[2] + ((s.includes('pol') || s.includes('vit')) ? 3 : 0);
-    const nome = f.get('nome').trim(), carro = f.get('carro').trim(), dia = curto(dias[+f.get('dia')]);
-    return { q, s, nome, carro, h, msg: `Olá!${nome ? ` Sou ${nome}.` : ''} Quero agendar uma avaliação.\n\nCarro: ${carro || 'modelo'} (${po[0].toLowerCase()})\nQuero resolver: ${q.length ? lista(q.map(k => (z => (z[2] || z[1]).toLowerCase())(Q.find(z => z[0] === k)))) : 'a escolher'}${s.length ? `\nServiço sugerido: ${lista(s.map(k => S[k][0].toLowerCase()))}` : ''}\nDia: ${dia}` };
-  };
-  const erro = (id, v, campo) => { $(id).hidden = !v; campo?.setAttribute('aria-invalid', !!v); };
-  const ver = () => { const d = calc(); zap.textContent = d.msg; const n = Math.ceil(d.h / 9); prev.textContent = !d.s.length ? 'Marque o que quer resolver para ver a previsão.' : (d.h <= 5 ? 'Previsão: pronto no mesmo dia.' : `Previsão: ${n} ${n > 1 ? 'dias' : 'dia'} no estúdio.`) + (d.s.includes('pol') || d.s.includes('vit') ? ' Já inclui a lavagem.' : ''); if (d.q.length) erro('#e-q', 0); if (d.nome) erro('#e-n', 0, form.nome); if (d.carro) erro('#e-c', 0, form.carro); return d; };
-  form.addEventListener('input', ver); ver();
-  const dlg = $('#ok');
-  form.addEventListener('submit', e => {
-    e.preventDefault(); const d = ver(); erro('#e-q', !d.q.length); erro('#e-n', !d.nome, form.nome); erro('#e-c', !d.carro, form.carro);
-    const alvo = !d.q.length ? $('#ops-q input') : !d.nome ? form.nome : !d.carro ? form.carro : null; if (alvo) return alvo.focus();
-    if (WHATSAPP) return void open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(d.msg)}`, '_blank', 'noopener');
-    $('#zap2').textContent = d.msg; $('#copiar').textContent = 'Copiar mensagem'; dlg.showModal();
-  });
-  $('#fechar').onclick = () => dlg.close(); dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
-  $('#copiar').onclick = async e => { try { await navigator.clipboard.writeText($('#zap2').textContent); e.target.textContent = 'Mensagem copiada'; } catch { const s = getSelection(), r = document.createRange(); r.selectNodeContents($('#zap2')); s.removeAllRanges(); s.addRange(r); e.target.textContent = 'Texto selecionado'; } };
 }
 
 // cabecalho claro depois da abertura

@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Verniz | Estética automotiva</title>
 <meta name="description" content="Lavagem técnica, polimento, vitrificação e higienização interna com hora marcada. Site demonstrativo da Duovance Digital.">
+<meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#06120e">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Verniz, estética automotiva">
-<meta property="og:description" content="Veja o carro antes e depois e peça sua avaliação. Site demonstrativo da Duovance Digital.">
+<meta property="og:description" content="Veja o carro antes e depois. Site demonstrativo da Duovance Digital.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://verniz-duovance.onrender.com/">
 <meta property="og:image" content="https://verniz-duovance.onrender.com/img/compartilhar.jpg">
@@ -16,7 +17,7 @@
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className="js"</script>
-<link rel="stylesheet" href="estilo.css?v=5">
+<link rel="stylesheet" href="estilo.css?v=6">
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
@@ -25,7 +26,7 @@
   <nav id="menu" aria-label="Principal">
     <a href="#servicos">Serviços</a><a href="#vistoria">Vistoria</a><a href="#prazo">Prazo</a><a href="#duvidas">Dúvidas</a>
   </nav>
-  <a class="bt bt-p" href="#agendar">Agendar avaliação</a>
+  <a class="bt bt-p" href="#contato">Entre em contato</a>
   <button class="abre" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 
@@ -36,7 +37,7 @@
   <div class="oferta">
     <h1 id="h1">Seu carro com cara de novo</h1>
     <div class="linha"><p>Lavagem técnica, polimento e vitrificação, com hora marcada.</p>
-    <div class="acoes"><a class="bt bt-c" href="#agendar">Agendar avaliação</a><a class="bt bt-l" href="#servicos">Ver serviços</a></div></div>
+    <div class="acoes"><a class="bt bt-c" href="#contato">Entre em contato</a><a class="bt bt-l" href="#servicos">Ver serviços</a></div></div>
   </div>
 </section>
 
@@ -113,18 +114,6 @@
   <div class="dias" id="dias"></div>
 </section>
 
-<section class="agendar" id="agendar" aria-labelledby="t-ag">
-  <div class="ag-t"><h2 id="t-ag">Conte o que incomoda no carro</h2><p>Montamos o pedido e sugerimos o serviço. O valor é passado depois da avaliação, que é gratuita.</p></div>
-  <form id="form" novalidate>
-    <fieldset><legend>O que você quer resolver?</legend><div class="ops" id="ops-q"></div><p class="erro" id="e-q" hidden>Marque pelo menos uma opção.</p></fieldset>
-    <fieldset><legend>Tamanho do carro</legend><div class="ops" id="ops-p"></div></fieldset>
-    <fieldset><legend>Dia da avaliação</legend><div class="ops" id="ops-d"></div></fieldset>
-    <div class="campos"><label>Seu nome<input name="nome" autocomplete="name" required aria-describedby="e-n"></label><label>Modelo do carro<input name="carro" placeholder="Ex.: Onix 2021" required aria-describedby="e-c"></label></div>
-    <p class="erro" id="e-n" hidden>Escreva seu nome.</p><p class="erro" id="e-c" hidden>Escreva o modelo do carro.</p>
-  </form>
-  <aside class="resumo" aria-labelledby="t-res"><h3 id="t-res">Seu pedido</h3><div class="zap" id="zap"></div><p id="previsao" aria-live="polite"></p><button class="bt bt-p" id="enviar" type="submit" form="form">Enviar pelo WhatsApp</button><small>Demonstração. Nenhuma mensagem é enviada.</small></aside>
-</section>
-
 <section class="duvidas" id="duvidas" aria-labelledby="t-duv">
   <h2 id="t-duv">Dúvidas</h2>
   <div>
@@ -136,14 +125,13 @@
   </div>
 </section>
 
-<section class="fecho" aria-labelledby="t-fim">
+<section class="fecho" id="contato" aria-labelledby="t-fim">
   <picture><source media="(max-aspect-ratio:1/1)" srcset="img/fim-m.webp"><img src="img/fim.webp" alt="Traseira do carro verde no estúdio escuro, com as lanternas acesas" width="1920" height="1080" loading="lazy" decoding="async"></picture>
-  <div><h2 id="t-fim">Traga o carro para uma avaliação</h2><a class="bt bt-c" href="#agendar">Escolher um dia</a>
+  <div><h2 id="t-fim">Entre em contato</h2><p class="fone">(11) 90000-4827</p><p>Telefone e WhatsApp</p>
   <dl><dt>Segunda a sexta</dt><dd>8h às 18h</dd><dt>Sábado</dt><dd>8h às 13h</dd><dt>Domingo</dt><dd>Fechado</dd></dl></div>
 </section>
 </main>
-<footer><span class="marca">Verniz</span><p>Site demonstrativo criado pela Duovance Digital. A empresa, os prazos e os horários são fictícios. Imagens feitas em 3D. <a href="creditos.html">Créditos</a></p></footer>
-<dialog id="ok" aria-labelledby="t-ok"><h2 id="t-ok">Pedido montado</h2><p>Na versão real, o WhatsApp do estúdio abriria com esta mensagem:</p><div class="zap" id="zap2"></div><div class="acoes"><button class="bt bt-p" id="copiar">Copiar mensagem</button><button class="bt bt-l" id="fechar">Fechar</button></div></dialog>
-<script src="app.js?v=5" defer></script>
+<footer><span class="marca">Verniz</span><p>Site demonstrativo criado pela Duovance Digital. A empresa, o telefone, os prazos e os horários são fictícios. Imagens feitas em 3D. <a href="creditos.html">Créditos</a></p></footer>
+<script src="app.js?v=6" defer></script>
 </body>
 </html>
